@@ -37,6 +37,10 @@ method:
     src/project/commuting_a4.py: en A_4, tangente del conjunto de soluciones en una
     presentación de hard squares. Reducción a Q0 (+) Q0, seis simetrías triviales, rango
     exacto a z fijo y menores 8 x 8 sobre Q[z]; control con hard hexagons en ambos tipos.
+    A z = 2 y M = 6, 8, la dirección extra del control se compara, módulo la órbita trivial,
+    con (v, v), donde v es la tangente en la cara de hard hexagons de la curva binaria del
+    control positivo (base de Gröbner de N = 4 y 5; la cara está en su clausura y el
+    jacobiano tiene rango 3 allí).
 parameters:
   global_sizes: {default: [2, 3, 4, 5, 6], long: [2, 3, 4, 5, 6, 7]}
   tangent_sizes: {default: "2..9", long: "2..12"}
@@ -64,4 +68,10 @@ deviations:
     Una extensión a nueve y dieciséis caras binarias se calculó y se retiró el mismo día,
     porque no responde una pregunta del paper (commit b897c79). En A_4 se hizo solo la
     parte local, que es la que corresponde al Teorema B; la global no es factible con sympy.
+  - >-
+    La comparación de la dirección extra de hard hexagons en A_4 con la tangente de la curva
+    binaria se agregó el 2026-12-04 (issue #10). Se exploró antes en un script temporal con
+    el mismo método; al ser exacta no hubo parámetros que ajustar. Antes, el informe decía
+    que esa dirección era la de la familia de Baxter sin que el código lo comprobara; ahora
+    dice lo que el código comprueba.
 results: docs/simulations/commuting-small-n.md

@@ -105,6 +105,23 @@ def test_a4_hard_hexagon_control():
     assert (tan, orb) == (7, 6) and a4.unstaggered_extra(H, H, ker)
 
 
+def test_a4_extra_direction_is_the_binary_curve_tangent():
+    v = a4.binary_curve_tangent()
+    assert v == [0, 0, -1, 0, 0, -2, 1]
+    assert a4.check_extra_direction(6, v)
+    # not vacuous: the staggered embedding (v, 0) is not tangent, and another vector fails
+    H = a4.HARD_HEXAGONS_Z2
+    _, _, ker = a4.tangent(H, H, 6)
+    kern = [[a4.frac(x) for x in k] for k in ker]
+    assert a4.vectors_rank(kern + [[a4.frac(x) for x in v] + [0] * 7]) == 8
+    assert not a4.check_extra_direction(6, [0, 0, 1, 0, 0, -2, 1])
+
+
+@pytest.mark.slow
+def test_a4_extra_direction_m8():
+    assert a4.check_extra_direction(8, a4.binary_curve_tangent())
+
+
 @pytest.mark.slow
 def test_a4_tangent_trivial_for_every_z():
     assert a4.nontrivial_minors_gcd(6) == a4.z ** 12

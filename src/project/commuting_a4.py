@@ -29,7 +29,9 @@ Method.
     eight columns h^tau_1, h^tau_4, h^tau_5, h^tau_6 have rank 8.  Exact ranks at fixed z;
     over Q[z], the gcd of their 8 x 8 minors is a power of z, so the rank is 8 for every z != 0.
   * Control.  With hard hexagons (1,1,1,1,1,z,0) on both types the tangent space has one more
-    direction, and it is unstaggered: the direction of Baxter's family on the binary alphabet.
+    direction, and it is unstaggered.  At z = 2 it is, modulo the six trivial directions, the
+    tangent at hard hexagons of the binary curve of commuting partners found by the positive
+    control of project.commuting, with the same weights on both types (check_extra_direction).
 
 Run:  uv run python -m project.commuting_a4 [--long]   (--long adds M = 10)
 """
@@ -343,6 +345,58 @@ def staggered_presentation(zval):
 
 
 # ---------------------------------------------------------------------------
+# The extra direction at hard hexagons and the binary curve
+# ---------------------------------------------------------------------------
+HARD_HEXAGONS_Z2 = [1, 1, 1, 1, 1, 2, 0]
+
+
+def binary_curve_tangent(sizes=(4, 5)):
+    """Tangent at hard hexagons (z = 2) of the binary curve of commuting partners of project.commuting.
+
+    For each N in sizes, the full-support component of {W : [T_N(H), T_N(W)] = 0} (gauge slice
+    w0 = w1 = w3 = 1, closure of the saturated ideal) must be a curve through H = (1,1,1,1,1,2,0),
+    smooth there.  Returns the tangent vector in plain coordinates w0..w6 (zero on the slice) if
+    every size gives the same basis and the checks hold, else None.
+    """
+    from project.commuting import FULL, W, components
+
+    H = HARD_HEXAGONS_Z2
+    bases, vector = [], None
+    for N in sizes:
+        fixed, free, basis, dim = components(N, H, symbolic_z=False)[FULL]
+        point = {W[j]: H[j] for j in free}
+        if dim != 1 or any(H[j] != 1 for j in fixed) or any(sp.expand(g.subs(point)) for g in basis):
+            return None
+        jac = sp.Matrix([[sp.diff(g, W[j]) for j in free] for g in basis]).subs(point)
+        kernel = jac.nullspace()
+        if len(kernel) != 1:
+            return None
+        v = [sp.Integer(0)] * 7
+        for k, j in enumerate(free):
+            v[j] = kernel[0][k]
+        bases.append([sp.expand(g) for g in basis])
+        vector = vector or v
+        if vectors_rank([[frac(x) for x in vector], [frac(x) for x in v]]) != 1:
+            return None
+    return vector if all(b == bases[0] for b in bases) else None
+
+
+def check_extra_direction(M, v) -> bool:
+    """At (H, H): the tangent space is the trivial orbit plus the unstaggered vector (v, v); (v, 0) is not tangent."""
+    H = HARD_HEXAGONS_Z2
+    tan, orb, ker = tangent(H, H, M)
+    gens = orbit_generators(H, H)
+    kern = [[frac(x) for x in k] for k in ker]
+    vv = [frac(x) for x in list(v) + list(v)]
+    v0 = [frac(x) for x in list(v)] + [Fraction(0)] * 7
+    return (tan == 7 and orb == 6 and len(kern) == 7
+            and vectors_rank(kern + gens) == 7          # the trivial orbit lies in the tangent space
+            and vectors_rank(kern + [vv]) == 7          # (v, v) is tangent
+            and vectors_rank(gens + [vv]) == 7          # and it is not a trivial direction
+            and vectors_rank(kern + [v0]) == 8)         # the staggered (v, 0) is not tangent
+
+
+# ---------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------
 def main(argv=None) -> int:
@@ -385,11 +439,19 @@ def main(argv=None) -> int:
           tan == 6 and orb == 6)
 
     print("\n== Positive control: hard hexagons on both types ==")
-    H = [1, 1, 1, 1, 1, 2, 0]
+    H = HARD_HEXAGONS_Z2
     for M in (6, 8):
         tan, orb, ker = tangent(H, H, M)
         check(f"M={M}, z=2: tangent {tan}, trivial orbit {orb}: one more direction, and it is unstaggered",
               tan == 7 and orb == 6 and unstaggered_extra(H, H, ker))
+    v = binary_curve_tangent()
+    check(f"binary, z=2: the curve of commuting partners of hard hexagons (project.commuting, N = 4, 5) "
+          f"passes through H = (1,1,1,1,1,2,0), smooth there, with tangent v = {v and [int(x) for x in v]}",
+          v is not None)
+    for M in (6, 8):
+        check(f"M={M}, z=2: modulo the six trivial directions, the extra direction is (v, v) [(v, 0) is not tangent], "
+              f"the tangent of that curve with the same weights on both types",
+              v is not None and check_extra_direction(M, v))
 
     print(("\nAll checks passed." if not fails else f"\n{len(fails)} check(s) FAILED.") + f" [{time.time() - t0:.0f} s]")
     return 1 if fails else 0

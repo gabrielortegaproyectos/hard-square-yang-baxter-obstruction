@@ -203,12 +203,17 @@ claims:
       ninguna familia analítica de caras de A_4 que pase por Q tiene matrices de
       transferencia que conmuten con T_M(Q), salvo las proporcionales a T_M(Q). Con M = 4
       hay una dirección más. Control: con hard hexagons en ambos tipos hay una dirección más,
-      no escalonada.
+      no escalonada. A z = 2 y M = 6, 8, módulo las seis simetrías, esa dirección es (v, v),
+      con v = (0, 0, -1, 0, 0, -2, 1) la tangente en la cara de hard hexagons de la curva
+      binaria de compañeros de hard hexagons (control positivo de commuting-small-n), que pasa
+      por esa cara y es lisa allí.
     claim_type: finding
     status: supported
     lifecycle: active
     scope: Alfabeto A_4, cerca de una presentación de hard squares.
-    limitations: [Solo local: no clasifica los compañeros lejos de Q.]
+    limitations:
+      - Solo local, no clasifica los compañeros lejos de Q.
+      - La identificación de la dirección extra con la curva binaria se comprueba solo a z = 2 y M = 6, 8; el código no comprueba que esa curva sea la familia de Baxter, solo que está sobre F = 0.
     evidence: [commuting-a4-module, commuting-note, commuting-tests]
     provenance: {issue: 1}
   # Comprobaciones que acompañan a la Sección 5.2 de la versión para J. Phys. A (issue #3).

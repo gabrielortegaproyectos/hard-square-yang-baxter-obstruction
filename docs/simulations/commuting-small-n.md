@@ -155,7 +155,15 @@ altura; filas consecutivas tienen paridades opuestas.
 - **Sin usar la reducción.** Una presentación escalonada, con factores de esquina distintos
   en cada tipo y s₁/s₀ = 3/2, da lo mismo con M = 6.
 - **Control.** Con hard hexagons en ambos tipos, el tangente tiene dimensión 7 (M = 6 y 8).
-  La dirección extra es no escalonada: es la de la familia de Baxter en el alfabeto binario.
+  La dirección extra es no escalonada. A z = 2 es, módulo las seis simetrías, la tangente de
+  la curva binaria del control positivo, con el mismo W en los dos tipos:
+  - la curva de compañeros de hard hexagons en el soporte completo (corte w0 = w1 = w3 = 1,
+    bases de N = 4 y 5) pasa por la cara (1,1,1,1,1,2,0) y es lisa allí, con tangente
+    v = (0, 0, −1, 0, 0, −2, 1) en (w0, …, w6);
+  - para M = 6 y 8, el tangente en A_4 es la órbita de las seis simetrías más (v, v), y
+    (v, 0) no es tangente.
+
+  El código comprueba que la curva está sobre F = 0, no que sea la familia de Baxter.
 - **M = 4 es chico.** Pasa lo mismo que con N = 4 en el caso binario.
 
 ## Qué se sigue
