@@ -254,3 +254,50 @@ claims:
     limitations: [Comprobación de identidades algebraicas; el cálculo está indicado en la Observación 5.5 del paper.]
     evidence: [inversion-module, inversion-protocol, inversion-note, inversion-tests]
     provenance: {paper_draft: "J. Phys. A, PR #54, Observación 5.5", issue: 3}
+  # Condiciones necesarias de Maillard-Garel para el patrón de siete pesos (issue #8). Fuera
+  # del archivo auxiliar de arXiv. El lema de inversión de Maillard-Garel II se cita como
+  # hipótesis; no se prueba.
+  - claim_id: necessary-conditions-symmetric
+    statement: >-
+      En el gauge simétrico W = (1, s, s, s, s^2 Y, s, s^2 X), q = s^2, toda entrada no nula
+      de [T_2(W), T_2(W')] es +- q q' (Delta_1(W') - Delta_1(W)) y toda entrada no nula de
+      [T_3(W), T_3(W')] es +- q q' (Delta_2(W') - Delta_2(W)), con Delta_1 = 1/q - qXY y
+      Delta_2 = 1/q - q(X+Y); para N = 4 el máximo común divisor de las entradas es 1. Módulo
+      un gauge de esquina, I_1 W es la cara simétrica con q' = (1-Y)/(Y^2 q),
+      X' = Y/((Y-1)X), Y' = Y (e I_2 con X e Y intercambiados), y
+      Delta_k(I_j W) - Delta_k(W) es F por un factor no nulo, con
+      F = Delta_1 (Delta_1 - Delta_2) - 1. Por eso, si W' tiene siete pesos no nulos, conmuta
+      con hard squares para N = 2 y 3, y T_2(HS) conmuta con T_2(I_1 W') o con T_2(I_2 W'),
+      no hay solución; si X' = 1 o Y' = 1, N = 2 y 3 dan W' = HS. En dos familias de
+      puntos racionales de F = 0, T_N(W) conmuta con T_N(I_k W') para N = 2..5. Sobre el
+      conjunto donde coinciden Delta_1 y Delta_2, la conmutación de N = 5 equivale a F = 0.
+    claim_type: finding
+    status: supported
+    lifecycle: active
+    scope: Alfabeto binario, siete pesos no nulos, gauge simétrico; z simbólico.
+    limitations:
+      - La conmutación con el compañero invertido es una hipótesis (conclusión del lema de Maillard-Garel II), no se prueba.
+      - La coincidencia de Delta_1 y Delta_2 con los invariantes de Jaekel-Maillard (1983) no se ha comprobado contra el original.
+      - No cubre compañeros con algún peso nulo (X' = 0 o Y' = 0 incluidos); el lema solo se comprueba en seis puntos de F = 0.
+      - La conclusión del lema depende del representante del compañero dentro de su clase de T_N.
+    evidence: [necessary-module, necessary-protocol, necessary-note, necessary-tests]
+    provenance: {issue: 8}
+  - claim_id: necessary-conditions-general-gauge
+    statement: >-
+      En el gauge general, la conmutación de N = 2 y la de N = 3 obligan cada una a
+      rho = w1 w2/(w3 w5) igual en las dos caras, además de Delta_1 o Delta_2. La inversión
+      convierte gauges de esquina en conjugaciones:
+      T_N(I_1(W t^(a-b) u^(c-d))) = D T_N(I_1 W) D^-1, D = diag((tu)^|x|). Con N = 2 para W'
+      y para I_1 W', W' es, salvo un gauge de esquina con tu = 1, la cara
+      (1, s', s', eps s', eps s'^2 Y', eps s', eps s'^2 X') con eps = +-1. Con eps = +1 no
+      hay solución; con eps = -1 hay soluciones para todo z, y con N = 2 y 3 para I_1 W' solo
+      si 2z^2 - 5z + 4 = 0. Agregar N = 4 para W' no deja ninguna.
+    claim_type: finding
+    status: supported
+    lifecycle: active
+    scope: Alfabeto binario, siete pesos no nulos; z simbólico.
+    limitations:
+      - No decide si un compañero con eps = -1 puede salir de una relación estrella-triángulo con hard squares.
+      - Un solo sistema de álgebra computacional (sympy).
+    evidence: [necessary-module, necessary-protocol, necessary-note, necessary-tests]
+    provenance: {issue: 8}

@@ -94,6 +94,26 @@ uv run python -m project.inversion_group
 - **Run:** about 10 seconds; 14 checks marked `[PASS]` and `All checks passed.`
 - **Arithmetic:** identities of rational functions in symbolic weights; no random points.
 
+## Necessary conditions of Maillard–Garel type
+
+`src/project/necessary_conditions.py` asks which part of the binary obstruction was
+within reach of the necessary-condition method of Maillard and Garel (J. Phys. A 17
+(1984) 1251, 1257). In Baxter's symmetric gauge the commutation of `T_2` and `T_3` is
+exactly the equality of `Delta_1 = 1/q - qXY` and `Delta_2 = 1/q - q(X+Y)`, their
+stability under either inversion is Baxter's surface `F = 0`, and
+`F = Delta_1 (Delta_1 - Delta_2) - 1`. With the inversion lemma of Maillard–Garel II as a
+hypothesis, no companion of hard squares with seven nonzero weights survives in that
+gauge. In the general gauge a branch survives the same hypotheses at `N = 2`. Exact
+arithmetic throughout; not part of the arXiv ancillary file. What is checked, and what it
+does and does not support, is in
+[`docs/simulations/necessary-conditions.md`](docs/simulations/necessary-conditions.md).
+
+```bash
+uv run python -m project.necessary_conditions
+```
+
+- **Run:** about 30 seconds; 33 checks marked `[PASS]` and `All checks passed.`
+
 ## Relation to the paper
 
 - **Same script as on arXiv.** `verify_certificates.py` is the ancillary file
@@ -116,6 +136,7 @@ The repository follows the Diagnostika Labs template `simulation-project`
 | `src/project/simulation.py` | runs a scenario: `uv run python -m project.simulation full` |
 | `src/project/commuting.py` | the exploratory commutation computation (protocol in `config/simulations/commuting-small-n.yaml`) |
 | `src/project/inversion_group.py` | the check of the inversion group (protocol in `config/simulations/inversion-group.yaml`) |
+| `src/project/necessary_conditions.py` | necessary conditions of Maillard–Garel type (protocol in `config/simulations/necessary-conditions.yaml`) |
 | `skills/` | pinned agent-skill snapshot (hashes in `.diagnostika/skills.lock.json`) |
 
 Validate the structure with `uv run python scripts/validate_structure.py`.
