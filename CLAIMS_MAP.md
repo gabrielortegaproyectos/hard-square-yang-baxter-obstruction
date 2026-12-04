@@ -112,3 +112,25 @@ are identities of rational functions in symbolic weights.
 | Proposition 5.4: `(I_2 I_1)^5` is the identity; dihedral group of order 10 | `(I_2 I_1)^5 is the identity on (z, xi, eta), and no smaller power is`; `I_1 and I_2 generate exactly 10 maps`; `(I_2 I_1)^5 W is W times a scalar and corner factors of product 1` |
 | Proposition 5.4: both inversions preserve Baxter's surface | `F o I_1 = F/(z X^2 Y) and F o I_2 = F/(z X Y^2)` |
 | Remark 5.5: on `A_4` the fifth power rescales the two sublattice activities | the one-step rules for `a_p`; `prod zeta_n` over a period and `prod (1 - zeta_n)`; `(I_2 I_1)^5 ... maps (a_0, a_1) to (mu a_0, a_1/mu), mu = (Pi_1/Pi_0)^2` |
+
+## Necessary conditions of Maillard–Garel type (not in arXiv v1)
+
+These checks are printed by `uv run python -m project.necessary_conditions`, not by
+`verify_certificates.py`. They ask which part of the binary obstruction is within reach of
+the necessary-condition method of Maillard and Garel (J. Phys. A 17 (1984) 1251, 1257) and
+of commutation invariants; see
+[`docs/simulations/necessary-conditions.md`](docs/simulations/necessary-conditions.md).
+The inversion lemma of Maillard–Garel II enters only as a hypothesis. The symmetric gauge
+is `(1, s, s, s, s^2 Y, s, s^2 X)` with `q = s^2`.
+
+| Statement | Check |
+|---|---|
+| `T_N` depends on `s` only through `q`; inversions turn corner gauges into conjugations and absorb conjugations | the three checks under `== Gauges ==` |
+| Commutation invariants `Delta_1 = 1/q - qXY` (`N = 2`) and `Delta_2 = 1/q - q(X+Y)` (`N = 3`); no gcd invariant at `N = 4` | `N=2: every nonzero entry ...`, `N=3: ...`, `N=4: the gcd ... is 1` |
+| General gauge: `N = 2` and `N = 3` each force equal `rho = w1w2/(w3w5)` | `T_2(W) = ...`, `N=2, W = R(q,X,Y), W' = ...`, `N=3, same faces ...` |
+| `I_1`, `I_2` in the symmetric gauge, with the branch of the root | `I_1(W_sym(s,X,Y)) = lam corner_{t,u} W_sym(s',X',Y') ...`, `I_2(...) likewise ...` |
+| Stability of `Delta_1`, `Delta_2` under inversion is `F = 0`; `F = Delta_1 (Delta_1 - Delta_2) - 1`; values at hard squares | `Delta_1(I_1 W) - Delta_1(W) = F/(qX(Y-1)) ...`, `F(q^2, X, Y) = ...`, `hard squares: ...` |
+| No companion of hard squares with seven nonzero weights in the symmetric gauge satisfies the hypotheses | `symmetric gauge: N = 2, 3 for W' and N = 2 for I_1 W' ...`, the same for `I_2`, `Y' = 1 or X' = 1: ...` |
+| General gauge: the branch `eps = -1` survives `N = 2` for `I_1 W'`, only `2z^2 - 5z + 4 = 0` survives `N = 3`, nothing survives `N = 4` for `W'` | the checks starting `general gauge:` and `eps = -1` |
+| Inside Baxter's family the lemma's conclusion holds for `N = 2..5`, and depends on the representative | the three checks under `== Inside Baxter's family ==` |
+| Where `Delta_1`, `Delta_2` coincide: `N = 4` adds `F = 0` or the mirror image, `N = 5` adds `F = 0` | the three checks under `== N = 4 and 5 ... ==` |
