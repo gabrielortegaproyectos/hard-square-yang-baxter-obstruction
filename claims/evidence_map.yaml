@@ -64,3 +64,21 @@ evidence:
     kind: code
     path: tests/test_inversion_group.py
     description: Una prueba por comprobación; las dos más largas están marcadas slow.
+  - evidence_id: necessary-module
+    kind: code
+    path: src/project/necessary_conditions.py
+    description: >-
+      Invariantes de conmutación de N = 2, 3, 4 y 5, inversiones en el gauge simétrico,
+      estabilidad, compañeros de hard squares y gauge general. Imprime [PASS] o [FAIL].
+  - evidence_id: necessary-protocol
+    kind: config
+    path: config/simulations/necessary-conditions.yaml
+    description: Pregunta, método, fuentes y desviaciones del cálculo necessary-conditions.
+  - evidence_id: necessary-note
+    kind: document
+    path: docs/simulations/necessary-conditions.md
+    description: Resultados, qué cubren y qué no, y respuesta a la pregunta.
+  - evidence_id: necessary-tests
+    kind: code
+    path: tests/test_necessary_conditions.py
+    description: Pruebas de cada grupo de comprobaciones; tres marcadas slow.
