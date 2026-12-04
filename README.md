@@ -71,7 +71,9 @@ uv run python -m project.commuting
 - **The alphabet A_4:** `uv run python -m project.commuting_a4` (about a minute; `--long`
   adds circumference 10). Near a presentation of hard squares on A_4, only the trivial
   directions commute, so no analytic family of A_4 face weights through hard squares has
-  commuting transfer matrices; hard hexagons has one more direction, Baxter's.
+  commuting transfer matrices. Hard hexagons on both types has one more direction; at
+  `z = 2` it is, modulo the trivial ones, the tangent of the binary curve of commuting
+  partners of hard hexagons, with the same weights on both types.
 
 ## The inversion group of binary face weights
 

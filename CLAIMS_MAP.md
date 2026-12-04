@@ -92,6 +92,7 @@ Propositions 5.1 and 5.2 of the J. Phys. A version; see
 | A_4: near a presentation, only the trivial directions commute, for `M = 6, 8` (`10` with `--long`) at five activities | `M=...: tangent dimension ... (only the six trivial directions)` |
 | A_4: the same for every `z != 0` with `M = 6` | `over Q[z], the gcd of the 8 x 8 minors ... divides z**...` |
 | A_4 control: hard hexagons on both types have one more, unstaggered, direction | `hard hexagons ... one more direction, and it is unstaggered` |
+| A_4 control, `z = 2`, `M = 6, 8`: modulo the six trivial directions, the extra direction is `(v, v)`, with `v` the tangent at hard hexagons of the binary curve of the positive control | `binary, z=2: the curve of commuting partners of hard hexagons ... passes through H ...`; `M=...: modulo the six trivial directions, the extra direction is (v, v) ...` |
 
 ## The inversion group of binary face weights (J. Phys. A version, not in arXiv v1)
 
