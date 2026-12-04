@@ -1,6 +1,6 @@
 """Commutation with the hard-square transfer matrix on the alphabet A_4, near the presentation.
 
-Paper 1 (arXiv:2611.06780), Proposition 5.2 of the J. Phys. A version, and Remark 2.11.  On A_4 a
+Proposition 4.2 and Remark 5.3 of the J. Phys. A version of the paper (arXiv:2611.06780).  On A_4 a
 face weight is a pair (W^0, W^1) of binary face weights on the seven admissible faces, W^tau
 acting on the faces whose top-left height has parity tau.  On a cylinder of even circumference
 M, a row of heights is a hard-square row x together with the parity p of its first height (site
@@ -9,10 +9,10 @@ bottom row (x, 1 - p) to a top row (y, p) the face at column k has type p + k mo
 (bottom, top) of T_M(W) is the product of the M faces of the strip.
 
 Question.  Let Q be a presentation of hard squares on A_4, that is a staggered pure hard-square
-face of activity z != 0 (Proposition 2.9(2)).  Is there an analytic family W(u) of A_4 face
+face of activity z != 0 (Proposition B.1(2)).  Is there an analytic family W(u) of A_4 face
 weights with W(u0) = Q and [T_M(Q), T_M(W(u))] = 0 for all u, other than the families with
 T_M(W(u)) proportional to T_M(Q)?  No local relation is assumed.  This is the transfer-matrix
-counterpart, on A_4, of Theorem B.  Partners far from Q are not addressed: with fourteen
+counterpart, on A_4, of Theorem 1.  Partners far from Q are not addressed: with fourteen
 weights, the global elimination of project.commuting is out of reach.
 
 Method.

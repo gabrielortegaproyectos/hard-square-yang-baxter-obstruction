@@ -1,6 +1,5 @@
 # Condiciones necesarias de Maillard–Garel para el patrón de siete pesos
 
-Issue #8. Protocolo: [`config/simulations/necessary-conditions.yaml`](../../config/simulations/necessary-conditions.yaml).
 Código: [`src/project/necessary_conditions.py`](../../src/project/necessary_conditions.py) (`uv run python -m project.necessary_conditions`).
 Pruebas: [`tests/test_necessary_conditions.py`](../../tests/test_necessary_conditions.py).
 
@@ -29,9 +28,8 @@ mencionan que para hard hexagons el método da tres invariantes, de N = 2, 3 y 4
 son independientes, y que la estabilidad bajo inversión da φ2 = φ3 − φ1. La Sección 6 resume
 la clasificación en los casos no degenerados.
 
-Jaekel y Maillard (1983) no se leyó: no hay copia disponible. Las formas Δ_1 y Δ_2 de abajo
-se comprueban aquí como invariantes de conmutación; su coincidencia con las del artículo
-de 1983 queda pendiente de lectura.
+Las formas Δ_1 y Δ_2 de abajo se comprueban aquí como invariantes de conmutación; no se
+compararon con las del artículo de Jaekel y Maillard (1983).
 
 ## Convenciones
 
@@ -178,7 +176,7 @@ W' = W(q, Y, X). Allí:
 En hard squares F = −z ≠ 0. Por eso, en el gauge simétrico, la conmutación de N = 2, 3 y 5
 **sola**, sin el lema de inversión, ya excluye todo compañero distinto de hard squares: si
 X' ≠ 1 por V; si X' = 1 por el punto 5. Es la versión en miniatura del cálculo de la
-Proposición 5.1 de la versión para J. Phys. A (`docs/simulations/commuting-small-n.md`),
+Proposición 4.1 de la versión para J. Phys. A (`docs/simulations/commuting-small-n.md`),
 que lo hace en el gauge general para N = 4..7.
 
 ### Normalización de Maillard–Garel
@@ -186,7 +184,7 @@ que lo hace en el gauge general para N = 4..7.
 No se pudo enlazar sus φ1, φ2, φ3 con Δ_1 y Δ_2. Hay cuatro razones:
 
 - las secciones leídas de II no definen los φ, que vienen del artículo I y de Jaekel–Maillard
-  1983 (sin copia);
+  1983;
 - su ejemplo (hard hexagons, Sección 4.1(b)) es un caso degenerado de un modelo de dieciséis
   pesos, con w6 = 0 en este patrón, fuera de las caras con siete pesos no nulos;
 - en la versión leída del texto, la primera relación de esa frase no se lee completa;
@@ -194,7 +192,7 @@ No se pudo enlazar sus φ1, φ2, φ3 con Δ_1 y Δ_2. Hay cuatro razones:
   Δ_2 = Δ_1 − 1/Δ_1.
 
 Esa última es la analogía más cercana con su «tres invariantes no independientes», pero no
-es una identificación. Queda pendiente con esa razón.
+es una identificación: la identificación queda abierta.
 
 ## Qué cubre y qué no
 

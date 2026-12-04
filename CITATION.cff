@@ -1,18 +1,19 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "Computations for 'A local Yang-Baxter obstruction for the hard-square model'"
+title: "Computations for 'Hard hexagons, hard squares and Yang-Baxter families of face weights'"
 authors:
   - family-names: Ortega
     given-names: Gabriel
     affiliation: "Universidad de Chile"
 abstract: >-
-  Exact checks of the finite statements in the paper "A local Yang-Baxter
-  obstruction for the hard-square model": the equations and polynomial
-  certificates on the binary alphabet and on the hard-hexagon alphabet A_4,
-  the calibration against the critical RSOS model, and the remaining finite
-  computations listed in its Appendix A. Every proof in the paper can be read
-  without the script, which only guards against arithmetic slips.
+  Exact checks of the finite statements in the paper "Hard hexagons, hard
+  squares and Yang-Baxter families of face weights" (arXiv:2611.06780, first
+  version titled "A local Yang-Baxter obstruction for the hard-square model"):
+  the equations and polynomial certificates on the binary alphabet and on the
+  hard-hexagon alphabet A_4, the calibration against the critical RSOS model,
+  the transfer-matrix and inversion computations, and the remaining finite
+  computations listed in its Appendix E.
 version: 1.0.0
 doi: 10.5281/zenodo.23892181
 date-released: 2026-11-02

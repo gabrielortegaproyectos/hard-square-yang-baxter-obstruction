@@ -1,9 +1,10 @@
-# A local Yang–Baxter obstruction for the hard-square model — computations
+# Hard hexagons, hard squares and Yang–Baxter families of face weights — computations
 
 This repository reproduces every finite computation in the paper
-*A local Yang–Baxter obstruction for the hard-square model*
+*Hard hexagons, hard squares and Yang–Baxter families of face weights*
 (G. Ortega and E. Peña-Ancavil,
-[arXiv:2611.06780](https://arxiv.org/abs/2611.06780)).
+[arXiv:2611.06780](https://arxiv.org/abs/2611.06780)). The first arXiv version
+was titled *A local Yang–Baxter obstruction for the hard-square model*.
 
 Archived on Zenodo: version 1.0.0,
 [doi:10.5281/zenodo.23892182](https://doi.org/10.5281/zenodo.23892182); all
@@ -20,7 +21,8 @@ check:
 - the transfer-matrix identity;
 - the blocked alphabet and the binary alphabet with `1~1`.
 
-[`CLAIMS_MAP.md`](CLAIMS_MAP.md) lists which statement each check covers.
+[`CHECKS.md`](CHECKS.md) lists which statement each check covers. Statement
+numbers in this repository follow the J. Phys. A version of the paper.
 
 ## Run
 
@@ -50,11 +52,11 @@ run `python verify_certificates.py`.
   against the critical RSOS model, which are floating point and labelled as
   such.
 
-## Exploratory computation: commuting transfer matrices
+## Commuting transfer matrices
 
 `src/project/commuting.py` asks which binary seven-weight faces have row transfer
 matrices commuting with that of hard squares, `[T_N(Q), T_N(W)] = 0`, without assuming
-any local relation (Propositions 5.1 and 5.2 of the J. Phys. A version). For
+any local relation (Propositions 4.1 and 4.2 of the J. Phys. A version). For
 `N = 4, …, 7` and every activity `z != 0`, only the evident ones do: multiples of `Q`
 and the shift and its inverse. A positive control with hard hexagons recovers a curve of
 commuting partners on Baxter's integrable surface. This computation is not part of
@@ -78,7 +80,7 @@ uv run python -m project.commuting
 ## The inversion group of binary face weights
 
 `src/project/inversion_group.py` checks, with exact symbolic arithmetic, the formulas
-behind Proposition 5.4 and Remark 5.5 of the J. Phys. A version of the paper. On binary
+behind Proposition 4.4 and Remark B.3 of the J. Phys. A version of the paper. On binary
 face weights that are nonzero on the seven admissible faces, the two inversion relations
 act on `(z, 1/X, 1/Y)` through a dihedral group of order 10 and preserve Baxter's
 surface; on `A_4` the fifth power of their composition rescales the activities of the two
@@ -122,24 +124,19 @@ uv run python -m project.necessary_conditions
   for a revision, and so on. Each release is archived on Zenodo with its own
   DOI.
 
-## Repository structure
-
-The repository follows the Diagnostika Labs template `simulation-project`
-(`v0.1.0-rc.2`, recorded in `.diagnostika/project.yaml`):
+## Repository layout
 
 | Path | Role |
 |---|---|
-| `verify_certificates.py` | the canonical script (see `docs/decisions/0001-script-canonico-en-raiz.md`) |
-| `config/simulations/scenarios.yaml` | the two scenarios: `default` (40 checks) and `full` (42 checks) |
-| `contracts/simulation-runs.yaml` | what a recorded run must declare |
-| `claims/` | the computational claims and the evidence that supports them |
-| `src/project/simulation.py` | runs a scenario: `uv run python -m project.simulation full` |
-| `src/project/commuting.py` | the exploratory commutation computation (protocol in `config/simulations/commuting-small-n.yaml`) |
-| `src/project/inversion_group.py` | the check of the inversion group (protocol in `config/simulations/inversion-group.yaml`) |
-| `src/project/necessary_conditions.py` | necessary conditions of Maillard–Garel type (protocol in `config/simulations/necessary-conditions.yaml`) |
-| `skills/` | pinned agent-skill snapshot (hashes in `.diagnostika/skills.lock.json`) |
-
-Validate the structure with `uv run python scripts/validate_structure.py`.
+| `verify_certificates.py` | the checks of arXiv v1, in one self-contained file that runs without installing this package; it is the arXiv ancillary file, byte for byte |
+| `src/project/commuting.py` | transfer matrices commuting with hard squares, binary alphabet (Proposition 4.1) |
+| `src/project/commuting_crosscheck.py` | independent cross-check of `commuting.py` |
+| `src/project/commuting_a4.py` | the same question on `A_4`, near hard squares (Proposition 4.2) |
+| `src/project/inversion_group.py` | the inversion group of binary face weights (Proposition 4.4, Remark B.3) |
+| `src/project/necessary_conditions.py` | necessary conditions of Maillard–Garel type |
+| `docs/simulations/` | method, results and limits of each module (in Spanish) |
+| `tests/` | `uv run pytest`; the slow cross-checks are marked `slow` |
+| `CHECKS.md` | which statement of the paper each check covers |
 
 ## Citation
 
