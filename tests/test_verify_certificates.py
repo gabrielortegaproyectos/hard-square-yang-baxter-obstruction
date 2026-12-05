@@ -1,4 +1,4 @@
-"""Run the canonical verification script and enforce the declared scenarios."""
+"""Run the canonical verification script: 40 checks by default, 42 with --groebner --classify."""
 import subprocess
 import sys
 from pathlib import Path

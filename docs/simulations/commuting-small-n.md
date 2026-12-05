@@ -1,16 +1,14 @@
 # Matrices de transferencia que conmutan con la de hard squares, para N pequeño
 
-Issue #1. Protocolo: [`config/simulations/commuting-small-n.yaml`](../../config/simulations/commuting-small-n.yaml).
 Código: [`src/project/commuting.py`](../../src/project/commuting.py) (`uv run python -m project.commuting`,
 con `--long` para N = 7 y el tangente hasta N = 12). Pruebas: [`tests/test_commuting.py`](../../tests/test_commuting.py).
 
 No está en la v1 de arXiv ni en su archivo auxiliar; `verify_certificates.py` no cambia.
-En la versión para J. Phys. A (PR #54 del repositorio del paper, pendiente de la lectura
-del autor) es el cálculo de las Proposiciones 5.1 y 5.2, en la Sección 5.1.
+En la versión para J. Phys. A es el cálculo de las Proposiciones 4.1 y 4.2, en la Sección 4.1.
 
 ## Pregunta
 
-La Sección 5.1 de la versión para J. Phys. A (PR #54 del repositorio del paper) resuelve,
+La Sección 4.1 de la versión para J. Phys. A resuelve,
 para N pequeño,
 
     [T_N(Q), T_N(W)] = 0,
@@ -18,7 +16,7 @@ para N pequeño,
 donde Q es una cara hard-square pura y W una cara binaria con pesos en las siete caras
 admisibles. Es el método de condiciones necesarias de Maillard y Garel (J. Phys. A 17 (1984)
 1251 y 1257) y de Lochak y Maillard (J. Math. Phys. 27 (1986) 593): no supone ninguna
-relación local. El Teorema B supone una ecuación de Yang–Baxter dentro
+relación local. El Teorema 1 supone una ecuación de Yang–Baxter dentro
 de una familia analítica; esta prueba no.
 
 ## Convenciones
@@ -141,7 +139,7 @@ altura; filas consecutivas tienen paridades opuestas.
 - **Pregunta local.** Si el tangente en Q del conjunto de soluciones tiene dimensión 6, cerca
   de Q las soluciones son la órbita de las simetrías. Entonces toda familia analítica que
   pase por Q y conmute tiene T_M proporcional a T_M(Q). Es la versión con matrices de
-  transferencia del Teorema B en A_4.
+  transferencia del Teorema 1 en A_4.
 - **Por qué solo local.** Con catorce pesos, la eliminación global del caso binario no es
   factible con sympy. No se clasifican los compañeros lejos de Q.
 
@@ -175,14 +173,14 @@ altura; filas consecutivas tienen paridades opuestas.
   conmutación mutua dentro de la familia, ni N arbitrario.
 - **Tampoco hay compañeros aislados.** Ninguna cara de siete pesos, cerca de Q o lejos,
   conmuta con hard squares para esos tamaños, salvo las evidentes. Esto responde la
-  pregunta de la Sección 5.1 en el caso de "ausencia".
+  pregunta de la Sección 4.1 en el caso de "ausencia".
 - **En A_4, lo mismo cerca de hard squares.** Ninguna familia analítica de caras de A_4 que
   pase por una presentación tiene matrices de transferencia que conmuten con la de hard
   squares para M = 6 u 8, salvo las proporcionales.
-- **Es complementario al Teorema B.** El teorema cubre familias de Yang–Baxter en los
+- **Es complementario al Teorema 1.** El teorema cubre familias de Yang–Baxter en los
   alfabetos binario y A_4. Este cálculo no supone relación local: en el binario cubre todas
   las caras de siete pesos, y en A_4 las familias que pasan por hard squares. Juntos dan la
-  versión sin Yang–Baxter del Teorema B en los dos alfabetos del Teorema A, para estos
+  versión sin Yang–Baxter del Teorema 1 en los dos alfabetos del Teorema 2, para estos
   tamaños.
 
 ## Límites
@@ -192,8 +190,7 @@ altura; filas consecutivas tienen paridades opuestas.
   - A_4: solo cerca de una presentación, con M ≤ 8 (10 con `--long`).
   - No cubre alturas ocultas ni bloques.
   - Tampoco cubre el binario con 1∼1: ahí T_N(Q̂) = T_N(Q) ⊕ 0, y la conmutación no
-    restringe las filas con vecinos ocupados. Ese caso, junto con el de nueve pesos, se
-    calculó y se retiró porque no responde una pregunta del paper (commit b897c79).
+    restringe las filas con vecinos ocupados. Ese caso y el de nueve pesos no se calculan aquí.
 - **Tamaño finito.** En el binario, el tangente vale para todo z solo con N = 5 y 6; para
   N ≤ 12 vale en cinco valores de z. En A_4 vale para todo z con M = 6.
 - **Herramienta.** Todas las bases de Gröbner son de sympy. El cruce independiente usa otro
@@ -207,4 +204,5 @@ altura; filas consecutivas tienen paridades opuestas.
 1. A_4 lejos de hard squares (eliminación global), con otro sistema de álgebra
    computacional.
 2. Conmutación mutua dentro de una familia candidata, en lugar de conmutación con Q.
-3. El grupo de inversión de Bellon–Maillard–Viallet (Sección 5.3).
+3. El grupo generado por las dos relaciones de inversión (Sección 4.2). Para caras binarias
+   no nulas en las siete caras admisibles está en [`inversion-group.md`](inversion-group.md).

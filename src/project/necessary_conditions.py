@@ -35,12 +35,11 @@ z = q^2.  Its corner gauge with t = u = 1/s is the rational face R(q, X, Y) =
 
 are checked here to be the commutation invariants of N = 2 and N = 3.  Whether they
 coincide with the invariants of Jaekel and Maillard (1983) has not been checked against
-the original: that is pending.
+the original.
 
 Every check is exact (sympy): identities of rational functions, Groebner bases over Q
 with the nonvanishing of the weights imposed by saturation, and exact algebraic numbers
-at rational points of F = 0.  There are no random points and no seeds.  The protocol is
-config/simulations/necessary-conditions.yaml and the results are discussed in
+at rational points of F = 0.  There are no random points and no seeds.  The results are discussed in
 docs/simulations/necessary-conditions.md.  This module is not part of the arXiv
 ancillary file; verify_certificates.py is unchanged.
 

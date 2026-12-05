@@ -1,11 +1,10 @@
 # El grupo de inversión de las caras binarias
 
-Issue #3. Protocolo: [`config/simulations/inversion-group.yaml`](../../config/simulations/inversion-group.yaml).
 Código: [`src/project/inversion_group.py`](../../src/project/inversion_group.py) (`uv run python -m project.inversion_group`).
 Pruebas: [`tests/test_inversion_group.py`](../../tests/test_inversion_group.py).
 
-Acompaña a la Proposición 5.4 y a la Observación 5.5 de la versión para J. Phys. A del
-paper (PR #54 del repositorio del paper), que las prueba a mano. No está en el archivo
+Acompaña a la Proposición 4.4 y a la Observación B.3 de la versión para J. Phys. A del
+paper, que las prueba a mano. No está en el archivo
 auxiliar de arXiv; `verify_certificates.py` no cambia.
 
 ## Pregunta
@@ -78,8 +77,8 @@ La corrida imprime catorce líneas `[PASS]` y tarda unos 10 segundos.
 
 ## Qué respalda y qué no
 
-- **Respalda** las fórmulas que usa la prueba de la Proposición 5.4 y el cálculo indicado
-  en la Observación 5.5. La consecuencia que saca el paper es que, en este patrón de pesos,
+- **Respalda** las fórmulas que usa la prueba de la Proposición 4.4 y el cálculo indicado
+  en la Observación B.3. La consecuencia que saca el paper es que, en este patrón de pesos,
   las órbitas del grupo de inversión son finitas: no producen las familias de Baxter ni
   descartan ninguna cara, y lo que el grupo distingue es la recta de hard squares puro,
   donde ninguna inversión existe.

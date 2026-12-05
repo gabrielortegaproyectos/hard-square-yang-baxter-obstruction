@@ -1,14 +1,13 @@
 """Row transfer matrices that commute with the hard-square one, for small sizes.
 
-Question (Proposition 5.1 of the J. Phys. A version of the paper): which binary faces W,
+Question (Proposition 4.1 of the J. Phys. A version of the paper): which binary faces W,
 with weights on the seven admissible faces, have a row transfer matrix commuting
 with that of a pure hard-square face Q,
 
     [T_N(Q), T_N(W)] = 0 ?
 
-No local relation (Yang--Baxter or otherwise) is assumed.  The protocol is
-config/simulations/commuting-small-n.yaml and the results are discussed in
-docs/simulations/commuting-small-n.md.  This module is not part of the arXiv
+No local relation (Yang--Baxter or otherwise) is assumed.  The method, results and
+limits are discussed in docs/simulations/commuting-small-n.md.  This module is not part of the arXiv
 ancillary file; verify_certificates.py is unchanged.
 
 Conventions are those of verify_certificates.py.  A face (a b ; c d) has top row
