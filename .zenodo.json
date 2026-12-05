@@ -1,0 +1,30 @@
+{
+  "title": "Computations for 'Hard hexagons, hard squares and Yang-Baxter families of face weights'",
+  "upload_type": "software",
+  "version": "1.1.0",
+  "publication_date": "2026-12-05",
+  "description": "<p>Exact checks of the finite statements in the paper <em>Hard hexagons, hard squares and Yang-Baxter families of face weights</em> (arXiv:2611.06780, first version titled <em>A local Yang-Baxter obstruction for the hard-square model</em>): the equations and polynomial certificates on the binary alphabet and on the hard-hexagon alphabet A<sub>4</sub>, the calibration against the critical RSOS model, the transfer-matrix and inversion computations, and the remaining finite computations listed in its Appendix E.</p>",
+  "creators": [
+    {
+      "name": "Ortega, Gabriel",
+      "affiliation": "Universidad de Chile",
+      "orcid": "0009-0000-8110-7448"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "hard-square model",
+    "hard-hexagon model",
+    "Yang-Baxter equation",
+    "restricted solid-on-solid models",
+    "computer-assisted verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2611.06780",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "language": "eng"
+}

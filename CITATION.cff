@@ -5,6 +5,7 @@ title: "Computations for 'Hard hexagons, hard squares and Yang-Baxter families o
 authors:
   - family-names: Ortega
     given-names: Gabriel
+    orcid: "https://orcid.org/0009-0000-8110-7448"
     affiliation: "Universidad de Chile"
 abstract: >-
   Exact checks of the finite statements in the paper "Hard hexagons, hard
@@ -14,9 +15,9 @@ abstract: >-
   hard-hexagon alphabet A_4, the calibration against the critical RSOS model,
   the transfer-matrix and inversion computations, and the remaining finite
   computations listed in its Appendix E.
-version: 1.0.0
+version: 1.1.0
 doi: 10.5281/zenodo.23892181
-date-released: 2026-11-02
+date-released: 2026-12-05
 license: MIT
 repository-code: "https://github.com/gabrielortegaproyectos/hard-square-yang-baxter-obstruction"
 keywords:
