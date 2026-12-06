@@ -6,7 +6,10 @@ authors:
   - family-names: Ortega
     given-names: Gabriel
     orcid: "https://orcid.org/0009-0000-8110-7448"
-    affiliation: "Universidad de Chile"
+    affiliation: "Centro de Investigación Avanzada en Educación (CIAE), Instituto de Estudios Avanzados en Educación (IE), Universidad de Chile; Diagnostika Labs"
+  - family-names: Peña-Ancavil
+    given-names: Eliecer
+    affiliation: "Diagnostika Labs; Universidad Bernardo O'Higgins"
 abstract: >-
   Exact checks of the finite statements in the paper "Hard hexagons, hard
   squares and Yang-Baxter families of face weights" (arXiv:2611.06780, first
@@ -17,7 +20,7 @@ abstract: >-
   computations listed in its Appendix E.
 version: 1.1.0
 doi: 10.5281/zenodo.23892181
-date-released: 2026-12-05
+date-released: 2026-12-06
 license: MIT
 repository-code: "https://github.com/gabrielortegaproyectos/hard-square-yang-baxter-obstruction"
 keywords:
