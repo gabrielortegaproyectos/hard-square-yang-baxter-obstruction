@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hard-square-yang-baxter-obstruction"
-version = "1.0.0"
+version = "1.1.0"
 description = "Exact computations for 'Hard hexagons, hard squares and Yang-Baxter families of face weights'."
 readme = "README.md"
 license = "MIT"
-authors = [{ name = "Gabriel Ortega" }]
+authors = [{ name = "Gabriel Ortega" }, { name = "Eliecer Peña-Ancavil" }]
 requires-python = ">=3.12"
 dependencies = [
     "sympy>=1.12",
